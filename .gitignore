@@ -20,3 +20,4 @@ web/node_modules/
 web/.next/
 web/out/
 .github/workflows/scan.yml
+.github/workflows/scan.yml
