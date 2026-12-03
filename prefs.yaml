@@ -1,0 +1,37 @@
+# ============================================================
+# YOUR JOB SEARCH PROMPT — edit this anytime
+# The daily scanner uses this as the source of truth.
+# ============================================================
+
+prompt: |
+  I am Aryan Singla, Software Engineer with 3+ years (Python, JS/TS, AWS,
+  Redis, microservices, FastAPI/Node). I want volume outreach toward:
+
+  TRACK A — India: Software Engineer / SDE-2 / Backend / Full-stack roles
+  at product companies with total comp targeting ~25 LPA+ (prefer 20+ LPA
+  when salary is listed). Locations: Noida/NCR, Bengaluru, Hyderabad, Pune,
+  remote-India.
+
+  TRACK B — Global / India remote high pay: remote worldwide or APAC roles
+  paying roughly $90k–$150k+ USD equivalent where I can work from India.
+
+  TRACK C — US visa sponsored: Software Engineer roles that sponsor H-1B /
+  visa, or US remote/on-site roles that do not explicitly refuse sponsorship.
+  YC / Work at a Startup hiring companies are high priority.
+
+  Skip: internships, pure junior/fresher, Staff/Principal/Director, sales,
+  pure QA/SDET, roles requiring 6+ years.
+
+goals:
+  - india_lpa_target: 25
+  - remote_usd_target: 100000
+  - us_visa: true
+  - yc_priority: true
+
+daily:
+  max_jobs_to_show: 80
+  max_recruiter_emails: 10
+  prioritize:
+    - india
+    - us_visa
+    - global_remote
