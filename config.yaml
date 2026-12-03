@@ -1,0 +1,28 @@
+limits:
+  daily_apply_cap: 40
+  daily_email_cap: 8
+  daily_telegram_queue_cap: 20
+  min_match_score: 8
+scan:
+  workers: 32
+  http_delay: 0.15
+  bootstrap_on_first_run: true
+  yc_directory: true
+  yc_max_companies: 400
+  yc_workers: 20
+  wellfound_directory: false
+  naukri: false
+apply:
+  auto_sources:
+  - greenhouse
+  - lever
+  - ashby
+  cover_letter_max_chars: 1200
+paths:
+  boards: boards.yaml
+  profile: profile.yaml
+  resume_tex: resume/main.tex
+  resume_pdf: resume/AryanSingla_Resume.pdf
+  master_pdf_fallback: AryanSingla_CV.pdf
+  db: data/jobs.db
+  output_dir: output

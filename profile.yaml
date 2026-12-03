@@ -1,0 +1,169 @@
+# Applicant profile for matching + ATS auto-apply answers
+applicant:
+  full_name: Aryan Singla
+  first_name: Aryan
+  last_name: Singla
+  email: aryansingla1101@gmail.com
+  phone: "+91 9518422428"
+  city: Noida
+  state: Haryana
+  country: India
+  linkedin: https://www.linkedin.com/in/aryan-singla-26b7481b7
+  github: https://github.com/aryansingla
+  portfolio: https://breezeo.vercel.app
+  # Work authorization answers used on ATS forms
+  authorized_to_work_india: true
+  requires_visa_sponsorship_us: true
+  willing_to_relocate: true
+
+graduation: "2024-07"
+# Stretch cap so mid-level "3–5 years" postings still qualify for volume
+experience_buffer_years: 2.5
+
+# Prefer listed salaries at/above these floors when present (jobs without salary still kept)
+salary_floors:
+  inr_lpa: 18
+  usd_yearly: 85000
+
+min_skill_hits: 1
+
+keywords:
+  - JavaScript
+  - TypeScript
+  - React
+  - Next.js
+  - Node.js
+  - Express.js
+  - Python
+  - FastAPI
+  - Flask
+  - Django
+  - AWS
+  - Redis
+  - MongoDB
+  - MySQL
+  - SQS
+  - Lambda
+  - microservices
+  - distributed system
+  - OAuth
+  - Docker
+  - LangChain
+
+keyword_aliases:
+  JavaScript: [JS]
+  TypeScript: [TS]
+  React: [React.js, ReactJS]
+  Next.js: [NextJS]
+  Node.js: [Nodejs]
+  Express.js: [ExpressJS]
+  MongoDB: [Mongo]
+  microservices: [microservice, micro-services]
+  distributed system: [distributed systems, distributed computing]
+  FastAPI: [Fast Api]
+  LangChain: [LangGraph, RAG]
+
+role_keep:
+  - software engineer
+  - software development engineer
+  - software developer
+  - forward deployed engineer
+  - backend engineer
+  - back[- ]end engineer
+  - fullstack developer
+  - full[- ]stack developer
+  - full stack developer
+  - full[- ]?stack engineer
+  - front[- ]?end engineer
+  - front[- ]?end developer
+  - platform engineer
+  - \bswe\b
+  - \bsde\b
+  - sde[- ]?(?:2|ii)\b
+
+role_drop:
+  - intern
+  - internship
+  - co-op
+  - \bmanager\b
+  - \bmanagement\b
+  - sdet
+  - \bin test\b
+  - test engineer
+  - \bqa\b
+  - quality assurance
+  - associate
+  - junior
+  - \bjr\b
+  - graduate
+  - new grad
+  - trainee
+  - fresher
+  - entry[- ]level
+  - apprentice
+  - \b(?:engineer|developer|sde|swe)[\s\-–(]*(?:1|i)\b
+  - \bsenior\b
+  - \bsr\b
+  - \blead\b
+  - solutions engineer
+  - sales
+  - account executive
+  - recruiter
+  - customer success
+  - research scientist
+  - hardware
+  - mechanical
+  - electrical
+  - robotics
+  - product manager
+  - product management
+  - \bpm\b
+  - staff
+  - principal
+  - distinguished
+  - director
+  - \bvp\b
+  - vice president
+  - head of
+  - \b(?:engineer|developer|sde|swe)[\s\-–(]*(?:3|iii|iv|4)\b
+
+# Tracks: india | global_remote | us_visa
+tracks:
+  india:
+    locations:
+      - india
+      - indian
+      - noida
+      - ncr
+      - delhi
+      - gurgaon
+      - gurugram
+      - bengaluru
+      - bangalore
+      - mumbai
+      - hyderabad
+      - pune
+      - chennai
+      - remote india
+      - india remote
+  global_remote:
+    locations:
+      - remote
+      - work from home
+      - wfh
+      - worldwide
+      - global remote
+      - remote worldwide
+      - anywhere
+      - apac
+      - asia
+  us_visa:
+    sponsorship_keywords:
+      - visa sponsorship
+      - h-?1b
+      - h1b
+      - willing to sponsor
+      - sponsorship available
+      - will sponsor
+      - open to sponsorship
+      - immigration sponsorship

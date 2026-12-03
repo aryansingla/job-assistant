@@ -1,0 +1,327 @@
+%-------------------------
+% Aryan Singla - Google Cloud
+% Software Engineer II Resume
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.75in}
+\addtolength{\evensidemargin}{-0.75in}
+\addtolength{\textwidth}{1.5in}
+\addtolength{\topmargin}{-0.85in}
+\addtolength{\textheight}{1.75in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Resume Commands
+%-------------------------
+
+\newcommand{\resumeItem}[1]{
+  \item\footnotesize{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeExperienceHeading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      #1 & #2 \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[leftmargin=0.12in,label={},topsep=0pt]
+}
+
+\newcommand{\resumeSubHeadingListEnd}{
+  \end{itemize}\vspace{-4pt}
+}
+
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[leftmargin=0.12in,
+  label={\scriptsize$\bullet$},topsep=0pt,itemsep=1pt]
+}
+
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}\vspace{-3pt}
+}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+
+\begin{center}
+    {\LARGE \scshape Aryan Singla}\\[2pt]
+    \small
+    +91 9518422428 $|$
+    \href{mailto:aryansingla1101@gmail.com}
+    {aryansingla1101@gmail.com} $|$
+    \href{https://www.linkedin.com/in/aryansingla11/}
+    {LinkedIn} $|$
+    Palwal, Haryana, India
+\end{center}
+\vspace{-12pt}
+
+%----------SUMMARY----------
+
+\section{Professional Summary}
+
+{\footnotesize
+Software Engineer with \textbf{3+ years of experience} designing,
+developing, and optimizing production-grade backend systems,
+distributed services, and enterprise applications. Strong
+engineering experience in \textbf{Python, JavaScript, C,
+REST APIs, microservices, database optimization, and cloud
+infrastructure}. Improved production API latency by 67\%,
+optimized concurrent service performance, and implemented
+authentication, session security, and resilient asynchronous
+processing. Experienced in troubleshooting production systems,
+integration testing, and building scalable, reliable software.
+}
+
+%----------EXPERIENCE----------
+
+\section{Professional Experience}
+\resumeSubHeadingListStart
+
+%----------BIZ2X----------
+
+\resumeExperienceHeading
+{Software Engineer}
+{Apr 2026 -- Present}
+{Biz2X}
+{Noida, India}
+
+\resumeItemListStart
+
+\resumeItem{Reduced API latency by \textbf{67\% (1.5s to 500ms)}
+across high-volume financial workflows by re-architecting the
+Activity Tracking Service using \textbf{AWS SQS, asynchronous
+processing, and event-driven microservices}, improving service
+responsiveness and workload processing.}
+
+\resumeItem{Improved backend response times by
+\textbf{40--60\% under concurrent workloads} by optimizing
+Redis caching strategies, eliminating redundant database
+operations, and improving distributed service performance.}
+
+\resumeItem{Eliminated manual servicing-team intervention in post-funding operations by engineering an automated, cron-driven workflow that identifies funded offers,
+executes approval processing, and triggers offer distribution, enabling end-to-end processing without manual intervention.}
+
+\resumeItem{Strengthened API authentication and service security
+by implementing \textbf{refresh-token rotation, secure session
+validation, and orchestration-level rate limiting} across
+production microservices.}
+
+\resumeItem{Improved production reliability through cloud
+deployments, API monitoring, integration testing, and
+\textbf{root-cause debugging} using AWS EC2, Lambda, S3,
+SQS, and CloudWatch.}
+
+\resumeItemListEnd
+
+%----------LIPRO----------
+
+\resumeExperienceHeading
+{Software Engineer}
+{Feb 2025 -- Apr 2026}
+{Lipro Software Private Limited}
+{Delhi, India}
+
+\resumeItemListStart
+
+\resumeItem{Built and integrated backend services connecting
+\textbf{Gmail, Google Meet, BambooHR, and DocuSign APIs},
+automating enterprise scheduling, communication, and onboarding
+workflows while reducing manual communication overhead by
+\textbf{60\%} across systems processing \textbf{50K+ emails/month}.}
+
+\resumeItem{Developed an end-to-end AI-powered interview platform
+integrating real-time voice/video assessments and automated
+evaluation services, improving assessment accuracy by
+\textbf{40\%} and reducing evaluation time by \textbf{50\%}.}
+
+\resumeItem{Engineered automated resume-processing and candidate
+evaluation workflows using AI-driven parsing, applicant scoring,
+and profile enrichment, accelerating application processing
+by \textbf{3x} and reducing screening time by \textbf{65\%}.}
+
+\resumeItem{Developed configurable backend workflows, advanced
+search capabilities, and scalable application services
+supporting \textbf{100+ enterprise customers} and millions
+of candidate records.}
+
+\resumeItem{Developed automated reporting services for employment
+verification, recruitment pipelines, and team performance,
+reducing manual reporting effort by \textbf{70\%} through
+structured data processing and workflow automation.}
+
+\resumeItemListEnd
+
+%----------FUTURE HR TECH----------
+
+\resumeExperienceHeading
+{Software Engineer}
+{Oct 2023 -- Jan 2025}
+{Future HR Tech Private Limited}
+{Bengaluru, India}
+
+\resumeItemListStart
+
+\resumeItem{Developed end-to-end enterprise HRMS applications
+covering payroll, onboarding, attendance, leave, and employee
+management by translating product requirements into
+configurable software workflows using \textbf{Next.js,
+TypeScript, and REST APIs}.}
+
+\resumeItem{Improved application data-flow efficiency by
+\textbf{20\%} through state-management optimization,
+component interaction improvements, and efficient backend
+API consumption across enterprise applications.}
+
+\resumeItem{Implemented secure application connectivity through
+\textbf{REST API integrations and NextAuth authentication},
+performing integration testing and troubleshooting
+data-exchange failures across application services.}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------PROJECTS----------
+
+\section{Selected Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{atsPulse -- Enterprise Recruitment Platform}}
+{\href{https://atspulse.com/}{\underline{Link}}}
+
+\resumeItemListStart
+
+\resumeItem{Architected an enterprise platform integrating
+\textbf{7+ microservices} with Gmail, DocuSign, and AWS S3 APIs,
+implementing \textbf{OAuth 2.0, role-based access control (RBAC),
+and secure cross-system connectivity} for automated workflows.}
+
+\resumeItem{Designed automated recruitment workflows involving
+resume processing, interview scheduling, document management,
+and reporting, reducing manual recruitment effort by
+\textbf{60\%}.}
+
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{Agentic AI Knowledge Assistant}
+$|$ \textit{Python, LangChain, FAISS}}
+{}
+
+\resumeItemListStart
+
+\resumeItem{Developed a Python-based RAG assistant using
+\textbf{LangChain and FAISS}, implementing semantic search,
+embeddings, and metadata filtering for context-aware document
+retrieval.}
+
+\resumeItem{Prototyped tool-calling agents, structured outputs,
+and multi-step API orchestration with evaluation and guardrails
+to improve automated task execution and response reliability.}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------SKILLS----------
+
+\section{Technical Skills}
+\vspace{-2pt}
+{\small
+\textbf{Programming Languages:} Python, C, JavaScript,
+TypeScript, SQL\\[-1pt]
+\textbf{Computer Science Fundamentals:} Data Structures
+\& Algorithms, Object-Oriented Programming, DBMS\\[-1pt]
+\textbf{Backend Engineering:} Node.js, FastAPI, Flask,
+Express.js, REST APIs, Microservices, Webhooks\\[-1pt]
+\textbf{Security \& Identity:} OAuth 2.0, RBAC,
+Authentication, Authorization, Refresh-Token Rotation,
+Session Validation\\[-1pt]
+\textbf{Distributed Systems \& Cloud:} AWS, SQS, EC2,
+Lambda, S3, Redis, Event-Driven Architecture, Docker\\[-1pt]
+\textbf{Databases \& Tools:} MySQL, MongoDB, Git,
+CI/CD, Linux, CloudWatch\\[-1pt]
+\textbf{AI Engineering:} LangChain, LangGraph, RAG,
+FAISS, Tool Calling, OpenAI
+}
+
+%----------EDUCATION----------
+
+\section{Education}
+\resumeSubHeadingListStart
+
+\resumeExperienceHeading
+{Guru Gobind Singh Indraprastha University}
+{CGPA: 9.24/10}
+{B.Tech in Computer Science and Engineering}
+{2020 -- 2024}
+
+\resumeSubHeadingListEnd
+
+%----------LEADERSHIP----------
+
+\section{Leadership \& Achievements}
+\resumeSubHeadingListStart
+
+\resumeItemListStart
+
+\resumeItem{\textbf{Microsoft Learn Student Ambassador:}
+Mentored students in Git, GitHub, collaborative software
+engineering, and open-source development.}
+
+\resumeItem{\textbf{Smart India Hackathon -- 1st Place
+(Intra-College):} Developed a citizen-focused application
+simplifying discovery and eligibility assessment for
+government welfare schemes.}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\end{document}
