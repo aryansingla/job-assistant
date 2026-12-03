@@ -83,5 +83,15 @@ def export_today(
 
     out = out_path or (ROOT / "web" / "data" / "today.json")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    text = json.dumps(payload, indent=2, ensure_ascii=False)
+    out.write_text(text, encoding="utf-8")
+    # Static site / GitHub Pages reads from public/
+    public = ROOT / "web" / "public" / "data" / "today.json"
+    public.parent.mkdir(parents=True, exist_ok=True)
+    public.write_text(text, encoding="utf-8")
+    prefs_src = ROOT / "prefs.yaml"
+    if prefs_src.exists():
+        (ROOT / "web" / "public" / "prefs.yaml").write_text(prefs_src.read_text(encoding="utf-8"), encoding="utf-8")
+        (ROOT / "web" / "prefs.yaml").write_text(prefs_src.read_text(encoding="utf-8"), encoding="utf-8")
     return out
+

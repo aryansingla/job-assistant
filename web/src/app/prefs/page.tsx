@@ -1,34 +1,30 @@
+"use client";
+
 import Link from "next/link";
-import { readFile } from "fs/promises";
-import path from "path";
-import { load as loadYaml } from "js-yaml";
+import { useEffect, useState } from "react";
 
-export const dynamic = "force-dynamic";
+export default function PrefsPage() {
+  const [prompt, setPrompt] = useState("Loading preferences…");
 
-async function loadPrefsText() {
-  const candidates = [
-    path.join(process.cwd(), "prefs.yaml"),
-    path.join(process.cwd(), "..", "prefs.yaml"),
-  ];
-  for (const file of candidates) {
-    try {
-      return await readFile(file, "utf8");
-    } catch {
-      /* try next */
-    }
-  }
-  return "# prefs.yaml not found";
-}
-
-export default async function PrefsPage() {
-  const raw = await loadPrefsText();
-  let prompt = "";
-  try {
-    const doc = loadYaml(raw) as { prompt?: string };
-    prompt = doc?.prompt || raw;
-  } catch {
-    prompt = raw;
-  }
+  useEffect(() => {
+    const base = process.env.NEXT_PUBLIC_BASE_PATH || "/job-assistant";
+    fetch(`${base}/prefs.yaml?t=${Date.now()}`)
+      .then((r) => r.text())
+      .then((raw) => {
+        const m = raw.match(/prompt:\s*\|\s*\n([\s\S]*?)(\n[a-zA-Z_]+:|$)/);
+        if (m) {
+          const body = m[1]
+            .split("\n")
+            .map((line) => line.replace(/^ {2}/, ""))
+            .join("\n")
+            .trim();
+          setPrompt(body || raw);
+        } else {
+          setPrompt(raw);
+        }
+      })
+      .catch(() => setPrompt("Could not load prefs.yaml"));
+  }, []);
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
@@ -39,22 +35,13 @@ export default async function PrefsPage() {
         Preference prompt
       </h1>
       <p className="mt-2 text-[var(--muted)]">
-        This is what the daily scanner optimizes for. Edit <code className="text-[var(--accent)]">prefs.yaml</code> in the
-        repo (or ask me in chat to change it). Next scan uses the new prompt automatically — you still do not search manually.
+        This drives the daily scanner. Edit <code className="text-[var(--accent)]">prefs.yaml</code> in the repo (or ask me
+        in chat). Next scan refreshes the job list automatically.
       </p>
 
       <section className="mt-6 rounded-lg border border-[var(--line)] bg-[var(--panel)] p-5">
         <h2 className="mb-3 text-sm uppercase tracking-wide text-[var(--muted)]">Active prompt</h2>
-        <pre className="whitespace-pre-wrap text-sm leading-relaxed">{prompt.trim()}</pre>
-      </section>
-
-      <section className="mt-6 rounded-lg border border-[var(--line)] bg-[var(--panel-2)] p-5 text-sm text-[var(--muted)]">
-        <p className="font-medium text-[var(--text)]">How updates work</p>
-        <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>Change goals in <code>prefs.yaml</code> (India 25 LPA / remote $100k / US visa / YC).</li>
-          <li>Daily Action (or local <code>python -m jobhunt</code>) scans ATS + full YC hiring directory.</li>
-          <li>Results land on the home page with Apply links + recruiter emails logged.</li>
-        </ol>
+        <pre className="whitespace-pre-wrap text-sm leading-relaxed">{prompt}</pre>
       </section>
     </main>
   );

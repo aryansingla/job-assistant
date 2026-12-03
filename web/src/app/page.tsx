@@ -1,7 +1,24 @@
-import Link from "next/link";
-import { loadToday } from "@/lib/loadToday";
+"use client";
 
-export const dynamic = "force-dynamic";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { TodayPayload } from "@/lib/types";
+
+const empty: TodayPayload = {
+  generated_at: null,
+  prefs_prompt: "Loading…",
+  stats: {
+    scanned: 0,
+    matched: 0,
+    shown: 0,
+    emailed: 0,
+    queued: 0,
+    by_track: {},
+    by_source: {},
+  },
+  jobs: [],
+  emails: [],
+};
 
 const trackColor: Record<string, string> = {
   india: "#3ecf8e",
@@ -9,8 +26,17 @@ const trackColor: Record<string, string> = {
   global_remote: "#f0b429",
 };
 
-export default async function HomePage() {
-  const data = await loadToday();
+export default function HomePage() {
+  const [data, setData] = useState<TodayPayload>(empty);
+
+  useEffect(() => {
+    const base = process.env.NEXT_PUBLIC_BASE_PATH || "/job-assistant";
+    fetch(`${base}/data/today.json?t=${Date.now()}`)
+      .then((r) => r.json())
+      .then((j) => setData({ ...empty, ...j }))
+      .catch(() => setData({ ...empty, prefs_prompt: "Could not load today's jobs yet." }));
+  }, []);
+
   const when = data.generated_at
     ? new Date(data.generated_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
     : "Not scanned yet";
@@ -20,7 +46,7 @@ export default async function HomePage() {
       <header className="mb-8 flex flex-col gap-4 border-b border-[var(--line)] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm uppercase tracking-[0.2em] text-[var(--muted)]">Personal job assistant</p>
-          <h1 className="mt-1 font-[family-name:var(--font-serif)] text-3xl font-semibold tracking-tight sm:text-4xl" style={{ fontFamily: '"IBM Plex Serif", serif' }}>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl" style={{ fontFamily: '"IBM Plex Serif", serif' }}>
             Aryan Job Assistant
           </h1>
           <p className="mt-2 max-w-2xl text-[var(--muted)]">
@@ -28,7 +54,7 @@ export default async function HomePage() {
           </p>
         </div>
         <div className="flex gap-3">
-          <Link href="/prefs" className="rounded-md border border-[var(--line)] bg-[var(--panel)] px-4 py-2 text-sm hover:border-[var(--accent)]">
+          <Link href="/prefs/" className="rounded-md border border-[var(--line)] bg-[var(--panel)] px-4 py-2 text-sm hover:border-[var(--accent)]">
             Edit preferences
           </Link>
           <a href="#jobs" className="rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#062216]">
@@ -55,7 +81,7 @@ export default async function HomePage() {
       <section className="mb-8 rounded-lg border border-[var(--line)] bg-[var(--panel)] p-5">
         <div className="mb-2 flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Your search prompt</h2>
-          <Link href="/prefs" className="text-sm text-[var(--accent-2)] hover:underline">
+          <Link href="/prefs/" className="text-sm text-[var(--accent-2)] hover:underline">
             Change
           </Link>
         </div>
@@ -79,7 +105,7 @@ export default async function HomePage() {
 
         {data.jobs.length === 0 ? (
           <div className="rounded-lg border border-dashed border-[var(--line)] bg-[var(--panel-2)] p-8 text-center text-[var(--muted)]">
-            No jobs yet. Run a scan (`python -m jobhunt --dry-run`) or wait for the daily GitHub Action.
+            No jobs yet. Run a scan or wait for the daily job.
           </div>
         ) : (
           <ul className="space-y-3">
